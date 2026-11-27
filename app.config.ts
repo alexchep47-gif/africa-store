@@ -18,7 +18,7 @@ const config: ExpoConfig & { logoUrl: string } = {
   extra: publicRuntime,
   orientation: "portrait",
   icon: "./assets/images/icon.png",
-  logoUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519664105843608/PEHEArjSKFokCOsQ.png",
+  logoUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519664105843608/WNnNpaQwSjGRVhDz.png",
   scheme: schemeFromBundleId,
   userInterfaceStyle: "light",
   ios: { supportsTablet: true, bundleIdentifier: bundleId, infoPlist: { ITSAppUsesNonExemptEncryption: false, NSPhotoLibraryUsageDescription: "Ajoutez une photo claire à vos produits." } },

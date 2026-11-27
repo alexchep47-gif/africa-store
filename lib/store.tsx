@@ -105,7 +105,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }
     })();
     return () => { cancelled = true; };
-  }, [pullQuery.data, pullQuery.isError, pullQuery.isPending, ready, state, syncMutation]);
+  }, [pullQuery.data, pullQuery.isError, pullQuery.isPending, ready, state.updatedAt]);
 
   const updateStore = useCallback((fields: Partial<Pick<StoreSnapshot["store"], "name" | "sellerName">>) => {
     const next = { ...state, store: { ...state.store, ...fields, updatedAt: nowIso() }, updatedAt: nowIso() };
