@@ -53,3 +53,8 @@
 - [x] `pnpm check` passe sans erreur TypeScript.
 - [x] Les processus Metro et API sont déclarés via `webdev.config` et écoutent sur 8081 et 3000.
 - [x] Le code est sauvegardé dans un dépôt GitHub privé séparé, car le dépôt canonique Mobile Dev reste géré par Manus.
+
+## 9. APK Android via GitHub Actions — livré
+
+- [x] Le workflow `.github/workflows/android-apk.yml` peut être lancé manuellement ou automatiquement sur `main` pour les changements applicatifs.
+- [x] Le workflow installe les dépendances, génère le projet Android Expo, compile `app-release.apk` et publie l’APK comme artefact GitHub Actions pendant 30 jours.
