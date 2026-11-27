@@ -4,10 +4,11 @@ import { Modal, Pressable, ScrollView, Text, TextInput, View, type TextInputProp
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useColors } from "@/hooks/use-colors";
 import type { StoreContextValue } from "@/lib/store";
+import { useThemeContext } from "@/lib/theme-provider";
 
 export function StoreHeader({ title, subtitle, icon = "storefront-outline", right }: { title: string; subtitle?: string; icon?: keyof typeof Ionicons.glyphMap; right?: ReactNode }) {
   const colors = useColors();
-  return <View className="mb-5 flex-row items-center justify-between"><View className="flex-row items-center gap-3"><View className="h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-sm" style={{ borderColor: colors.border, borderWidth: 1 }}><Ionicons name={icon} size={22} color={colors.primary} /></View><View><Text className="text-xl font-extrabold text-foreground">{title}</Text>{subtitle ? <Text className="mt-0.5 text-xs font-medium text-muted">{subtitle}</Text> : null}</View></View>{right}</View>;
+  return <View className="mb-5 flex-row items-center justify-between"><View className="flex-row items-center gap-3"><View className="h-11 w-11 items-center justify-center rounded-2xl bg-surface shadow-sm" style={{ borderColor: colors.border, borderWidth: 1 }}><Ionicons name={icon} size={22} color={colors.primary} /></View><View><Text className="text-xl font-extrabold text-foreground">{title}</Text>{subtitle ? <Text className="mt-0.5 text-xs font-medium text-muted">{subtitle}</Text> : null}</View></View>{right}</View>;
 }
 
 export function Card({ children, className = "", accent }: { children: ReactNode; className?: string; accent?: string }) {
@@ -27,7 +28,8 @@ export function PrimaryButton({ label, onPress, icon, variant = "primary", disab
 }
 
 export function StatusPill({ label, tone = "blue", icon }: { label: string; tone?: "blue" | "green" | "orange" | "red" | "gray"; icon?: keyof typeof Ionicons.glyphMap }) {
-  const palette = { blue: { bg: "#EAF2FF", text: "#1769E0" }, green: { bg: "#E7F7F0", text: "#25865F" }, orange: { bg: "#FFF3D9", text: "#A96A00" }, red: { bg: "#FFE9EA", text: "#B44247" }, gray: { bg: "#EFF2F6", text: "#6B7892" } }[tone];
+  const { colorScheme } = useThemeContext();
+  const palette = { blue: { bg: colorScheme === "dark" ? "#203A67" : "#EAF2FF", text: colorScheme === "dark" ? "#8DB8FF" : "#1769E0" }, green: { bg: colorScheme === "dark" ? "#173F36" : "#E7F7F0", text: colorScheme === "dark" ? "#72E0B5" : "#25865F" }, orange: { bg: colorScheme === "dark" ? "#4A3518" : "#FFF3D9", text: colorScheme === "dark" ? "#FFD27A" : "#A96A00" }, red: { bg: colorScheme === "dark" ? "#4A242A" : "#FFE9EA", text: colorScheme === "dark" ? "#FF9DA3" : "#B44247" }, gray: { bg: colorScheme === "dark" ? "#2B3B55" : "#EFF2F6", text: colorScheme === "dark" ? "#C1CEE5" : "#6B7892" } }[tone];
   return <View style={{ backgroundColor: palette.bg }} className="flex-row items-center gap-1 rounded-full px-2.5 py-1"><>{icon ? <Ionicons name={icon} size={12} color={palette.text} /> : null}</><Text style={{ color: palette.text }} className="text-[11px] font-bold">{label}</Text></View>;
 }
 
